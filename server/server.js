@@ -67,6 +67,14 @@ app.use('/api/auth/login', authLimiter);
 app.use('/api/auth/register', authLimiter);
 app.use('/api/auth/reset-password', resetLimiter);
 
+app.get('/', (_req, res) => {
+  res.json({
+    status: 'ok',
+    service: 'tainysells-api',
+    health: '/api/health',
+  });
+});
+
 app.get('/api/health', (_req, res) => {
   res.json({
     status: 'ok',
