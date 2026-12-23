@@ -31,7 +31,6 @@ const INITIAL_FORM = {
   price: '',
   stockCount: 5,
   weightInGrams: '',
-  ringSizes: '6, 7, 8, 9, 10',
   category: 'Pendants',
   featured: false,
 };
@@ -80,7 +79,6 @@ const AdminDashboard = () => {
       price: product.price ?? '',
       stockCount: product.stockCount ?? 0,
       weightInGrams: product.weightInGrams ?? '',
-      ringSizes: Array.isArray(product.ringSizes) ? product.ringSizes.join(', ') : '',
       category: product.category || 'Pendants',
       featured: Boolean(product.featured),
     });
@@ -158,10 +156,6 @@ const AdminDashboard = () => {
         stockCount: Number(form.stockCount),
         weightInGrams: Number(form.weightInGrams),
         images: finalImages,
-        ringSizes: form.ringSizes
-          .split(',')
-          .map((s) => s.trim())
-          .filter(Boolean),
       };
 
       if (editingId) {
@@ -369,21 +363,21 @@ const AdminDashboard = () => {
             </div>
           </div>
 
-          <div>
-            <label className="field-label">Weight (Grams)</label>
-            <input
-              className="field-input"
-              type="number"
-              step="0.1"
-              min="0.1"
-              required
-              value={form.weightInGrams}
-              onChange={(e) => setForm({ ...form, weightInGrams: e.target.value })}
-              placeholder="18.4"
-            />
-          </div>
-
           <div className="form-row-2">
+            <div>
+              <label className="field-label">Weight (Grams)</label>
+              <input
+                className="field-input"
+                type="number"
+                step="0.1"
+                min="0.1"
+                required
+                value={form.weightInGrams}
+                onChange={(e) => setForm({ ...form, weightInGrams: e.target.value })}
+                placeholder="18.4"
+              />
+            </div>
+
             <div>
               <label className="field-label">Category</label>
               <select
@@ -397,15 +391,6 @@ const AdminDashboard = () => {
                   </option>
                 ))}
               </select>
-            </div>
-            <div>
-              <label className="field-label">Sizes / Lengths (comma-separated)</label>
-              <input
-                className="field-input"
-                value={form.ringSizes}
-                onChange={(e) => setForm({ ...form, ringSizes: e.target.value })}
-                placeholder="6, 7, 8, 9, 10"
-              />
             </div>
           </div>
 

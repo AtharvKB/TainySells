@@ -12,7 +12,7 @@ const CartPage = () => {
     if (!items.length) return;
     const lines = items.map(
       (item, idx) =>
-        `${idx + 1}. ${item.title} (Size: ${item.ringSize}) x${item.quantity} — ₹${(
+        `${idx + 1}. ${item.title} x${item.quantity} — ₹${(
           item.price * item.quantity
         ).toLocaleString('en-IN')}`
     );
@@ -62,7 +62,7 @@ const CartPage = () => {
 
             {items.map((item) => (
               <div
-                key={`${item._id}-${item.ringSize}`}
+                key={item._id}
                 style={{
                   display: 'grid',
                   gridTemplateColumns: '76px 1fr auto',
@@ -92,8 +92,7 @@ const CartPage = () => {
                     {item.title}
                   </div>
                   <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
-                    Size: {item.ringSize} • {item.weightInGrams}g • ₹
-                    {Number(item.price).toLocaleString('en-IN')} each
+                    {item.weightInGrams}g • ₹{Number(item.price).toLocaleString('en-IN')} each
                   </div>
                   <div
                     style={{
@@ -117,7 +116,7 @@ const CartPage = () => {
                 >
                   <button
                     type="button"
-                    onClick={() => removeFromCart(item._id, item.ringSize)}
+                    onClick={() => removeFromCart(item._id)}
                     style={{
                       background: 'none',
                       border: 'none',
@@ -135,7 +134,7 @@ const CartPage = () => {
                       type="button"
                       className="glass-icon-btn"
                       style={{ padding: '5px 8px' }}
-                      onClick={() => updateQuantity(item._id, item.ringSize, -1)}
+                      onClick={() => updateQuantity(item._id, -1)}
                       aria-label="Decrease quantity"
                     >
                       <Minus size={12} />
@@ -147,7 +146,7 @@ const CartPage = () => {
                       type="button"
                       className="glass-icon-btn"
                       style={{ padding: '5px 8px' }}
-                      onClick={() => updateQuantity(item._id, item.ringSize, 1)}
+                      onClick={() => updateQuantity(item._id, 1)}
                       aria-label="Increase quantity"
                     >
                       <Plus size={12} />

@@ -6,7 +6,26 @@ export const CartProvider = ({ children }) => {
   const [items, setItems] = useState(() => {
     try {
       const saved = localStorage.getItem('tainysells_cart');
-      return saved ? JSON.parse(saved) : [];
+      const parsed = saved ? JSON.parse(saved) : [];
+      if (!Array.isArray(parsed)) return [];
+      const merged = [];
+      parsed.forEach((entry) => {
+        if (!entry || !entry._id) return;
+        const existing = merged.find((m) => m._id === entry._id);
+        if (existing) {
+          existing.quantity += Number(entry.quantity) || 1;
+        } else {
+          merged.push({
+            _id: entry._id,
+            title: entry.title,
+            price: entry.price,
+            image: entry.image || '',
+            weightInGrams: entry.weightInGrams,
+            quantity: Number(entry.quantity) || 1,
+          });
+        }
+      });
+      return merged;
     } catch {
       return [];
     }
@@ -17,12 +36,9 @@ export const CartProvider = ({ children }) => {
     localStorage.setItem('tainysells_cart', JSON.stringify(items));
   }, [items]);
 
-  const addToCart = (product, ringSize = '') => {
-    const chosenSize = ringSize || product.ringSizes?.[0] || 'Standard';
+  const addToCart = (product) => {
     setItems((prev) => {
-      const idx = prev.findIndex(
-        (item) => item._id === product._id && item.ringSize === chosenSize
-      );
+      const idx = prev.findIndex((item) => item._id === product._id);
       if (idx > -1) {
         const next = [...prev];
         next[idx] = { ...next[idx], quantity: next[idx].quantity + 1 };
@@ -36,7 +52,6 @@ export const CartProvider = ({ children }) => {
           price: product.price,
           image: product.images?.[0] || '',
           weightInGrams: product.weightInGrams,
-          ringSize: chosenSize,
           quantity: 1,
         },
       ];
@@ -44,22 +59,18 @@ export const CartProvider = ({ children }) => {
     setIsCartOpen(true);
   };
 
-  const updateQuantity = (id, ringSize, delta) => {
+  const updateQuantity = (id, delta) => {
     setItems((prev) =>
       prev
         .map((item) =>
-          item._id === id && item.ringSize === ringSize
-            ? { ...item, quantity: item.quantity + delta }
-            : item
+          item._id === id ? { ...item, quantity: item.quantity + delta } : item
         )
         .filter((item) => item.quantity > 0)
     );
   };
 
-  const removeFromCart = (id, ringSize) => {
-    setItems((prev) =>
-      prev.filter((item) => !(item._id === id && item.ringSize === ringSize))
-    );
+  const removeFromCart = (id) => {
+    setItems((prev) => prev.filter((item) => item._id !== id));
   };
 
   const clearCart = () => setItems([]);

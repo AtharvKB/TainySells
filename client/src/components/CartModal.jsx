@@ -59,7 +59,7 @@ const CartModal = () => {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginBottom: '22px' }}>
               {items.map((item) => (
                 <div
-                  key={`${item._id}-${item.ringSize}`}
+                  key={item._id}
                   style={{
                     display: 'grid',
                     gridTemplateColumns: '68px 1fr auto',
@@ -86,7 +86,7 @@ const CartModal = () => {
                   <div>
                     <div style={{ fontWeight: 600, fontSize: '14px' }}>{item.title}</div>
                     <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
-                      {item.weightInGrams}g • Size: {item.ringSize}
+                      {item.weightInGrams}g
                     </div>
                     <div
                       style={{
@@ -101,7 +101,7 @@ const CartModal = () => {
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '8px' }}>
                     <button
-                      onClick={() => removeFromCart(item._id, item.ringSize)}
+                      onClick={() => removeFromCart(item._id)}
                       style={{
                         background: 'none',
                         border: 'none',
@@ -116,7 +116,7 @@ const CartModal = () => {
                       <button
                         className="glass-icon-btn"
                         style={{ padding: '4px 7px' }}
-                        onClick={() => updateQuantity(item._id, item.ringSize, -1)}
+                        onClick={() => updateQuantity(item._id, -1)}
                         aria-label="Decrease quantity"
                       >
                         <Minus size={12} />
@@ -127,7 +127,7 @@ const CartModal = () => {
                       <button
                         className="glass-icon-btn"
                         style={{ padding: '4px 7px' }}
-                        onClick={() => updateQuantity(item._id, item.ringSize, 1)}
+                        onClick={() => updateQuantity(item._id, 1)}
                         aria-label="Increase quantity"
                       >
                         <Plus size={12} />

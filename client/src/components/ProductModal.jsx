@@ -5,12 +5,10 @@ import { optimizeImage } from '../utils/cloudinary';
 
 const ProductModal = ({ product, onClose }) => {
   const { addToCart } = useCart();
-  const [selectedSize, setSelectedSize] = useState('');
   const [activeImageIdx, setActiveImageIdx] = useState(0);
 
   useEffect(() => {
     if (product) {
-      setSelectedSize(product.ringSizes?.[0] || 'Standard');
       setActiveImageIdx(0);
     }
   }, [product]);
@@ -126,29 +124,11 @@ const ProductModal = ({ product, onClose }) => {
               </div>
             </div>
 
-            {product.ringSizes?.length > 0 && (
-              <div>
-                <span className="field-label">Select Size / Fit</span>
-                <div className="size-chip-row">
-                  {product.ringSizes.map((size) => (
-                    <button
-                      type="button"
-                      key={size}
-                      className={`size-chip ${selectedSize === size ? 'selected' : ''}`}
-                      onClick={() => setSelectedSize(size)}
-                    >
-                      {size}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
             <button
               className="btn-crimson"
               disabled={product.stockCount < 1}
               onClick={() => {
-                addToCart(product, selectedSize);
+                addToCart(product);
                 onClose();
               }}
               style={{ marginTop: '8px' }}
