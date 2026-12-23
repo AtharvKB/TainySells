@@ -1,5 +1,8 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 
+const FREE_DELIVERY_THRESHOLD = 500;
+const DELIVERY_FEE = 80;
+
 const CartContext = createContext(null);
 
 export const CartProvider = ({ children }) => {
@@ -77,6 +80,10 @@ export const CartProvider = ({ children }) => {
 
   const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
   const cartTotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const deliveryCharge =
+    items.length > 0 && cartTotal < FREE_DELIVERY_THRESHOLD ? DELIVERY_FEE : 0;
+  const grandTotal = cartTotal + deliveryCharge;
+  const amountForFreeDelivery = Math.max(0, FREE_DELIVERY_THRESHOLD - cartTotal);
 
   return (
     <CartContext.Provider
@@ -90,6 +97,10 @@ export const CartProvider = ({ children }) => {
         clearCart,
         itemCount,
         cartTotal,
+        deliveryCharge,
+        grandTotal,
+        amountForFreeDelivery,
+        freeDeliveryThreshold: FREE_DELIVERY_THRESHOLD,
       }}
     >
       {children}

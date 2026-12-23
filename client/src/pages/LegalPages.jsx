@@ -17,9 +17,11 @@ export const TermsPage = () => (
       Handcrafted pieces may exhibit subtle artisan variations in finish and oxidation. Approximate
       gram weights are listed per product with a ±0.3g artisan tolerance.
     </p>
-    <h2>2. Pricing &amp; Taxes</h2>
+    <h2>2. Pricing, Taxes &amp; Delivery</h2>
     <p>
-      All prices displayed in Indian Rupees (INR ₹) are inclusive of applicable taxes.
+      All prices displayed in Indian Rupees (INR ₹) are inclusive of applicable taxes. Orders
+      under ₹500 include a flat ₹80 delivery charge, while orders of ₹500 and above qualify for
+      free delivery.
     </p>
     <h2>3. Catalog &amp; Jurisdiction</h2>
     <p>

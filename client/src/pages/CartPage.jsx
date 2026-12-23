@@ -5,7 +5,17 @@ import { useCart } from '../context/CartContext';
 import { optimizeImage } from '../utils/cloudinary';
 
 const CartPage = () => {
-  const { items, updateQuantity, removeFromCart, clearCart, cartTotal, itemCount } = useCart();
+  const {
+    items,
+    updateQuantity,
+    removeFromCart,
+    clearCart,
+    cartTotal,
+    deliveryCharge,
+    grandTotal,
+    amountForFreeDelivery,
+    itemCount,
+  } = useCart();
   const [copied, setCopied] = useState(false);
 
   const handleCopySummary = async () => {
@@ -16,7 +26,8 @@ const CartPage = () => {
           item.price * item.quantity
         ).toLocaleString('en-IN')}`
     );
-    const text = `TainySells Order Summary\n${lines.join('\n')}\nTotal: ₹${cartTotal.toLocaleString('en-IN')}\nSend to @TainySells`;
+    const deliveryLine = deliveryCharge === 0 ? 'Delivery: Free' : `Delivery: ₹${deliveryCharge}`;
+    const text = `TainySells Order Summary\n${lines.join('\n')}\nSubtotal: ₹${cartTotal.toLocaleString('en-IN')}\n${deliveryLine}\nTotal: ₹${grandTotal.toLocaleString('en-IN')}\nSend to @TainySells`;
 
     try {
       await navigator.clipboard.writeText(text);
@@ -170,6 +181,8 @@ const CartPage = () => {
                   borderRadius: '12px',
                   background: 'rgba(139, 0, 0, 0.12)',
                   border: '1px solid var(--border-crimson)',
+                  display: 'grid',
+                  gap: '8px',
                 }}
               >
                 <div
@@ -178,7 +191,6 @@ const CartPage = () => {
                     justifyContent: 'space-between',
                     fontSize: '13px',
                     color: 'var(--text-muted)',
-                    marginBottom: '8px',
                   }}
                 >
                   <span>Total Items</span>
@@ -188,14 +200,45 @@ const CartPage = () => {
                   style={{
                     display: 'flex',
                     justifyContent: 'space-between',
+                    fontSize: '13px',
+                    color: 'var(--text-muted)',
+                  }}
+                >
+                  <span>Items Subtotal</span>
+                  <span>₹{cartTotal.toLocaleString('en-IN')}</span>
+                </div>
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    fontSize: '13px',
+                    color: 'var(--text-muted)',
+                  }}
+                >
+                  <span>Delivery Charges</span>
+                  <span style={{ color: deliveryCharge === 0 ? '#6ee7b7' : '#fff' }}>
+                    {deliveryCharge === 0 ? 'Free' : `₹${deliveryCharge}`}
+                  </span>
+                </div>
+                <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
+                  {amountForFreeDelivery > 0
+                    ? `Add ₹${amountForFreeDelivery.toLocaleString('en-IN')} more for free delivery (₹500+)`
+                    : 'Free delivery applied on orders ₹500+'}
+                </div>
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
                     fontSize: '20px',
                     fontWeight: 700,
                     color: '#fff',
+                    paddingTop: '8px',
+                    borderTop: '1px solid rgba(255, 255, 255, 0.1)',
                   }}
                 >
                   <span>Total (INR)</span>
                   <span style={{ color: 'var(--accent-silver)' }}>
-                    ₹{cartTotal.toLocaleString('en-IN')}
+                    ₹{grandTotal.toLocaleString('en-IN')}
                   </span>
                 </div>
               </div>

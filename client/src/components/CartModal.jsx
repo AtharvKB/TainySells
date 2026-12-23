@@ -13,6 +13,9 @@ const CartModal = () => {
     removeFromCart,
     clearCart,
     cartTotal,
+    deliveryCharge,
+    grandTotal,
+    amountForFreeDelivery,
   } = useCart();
 
   if (!isCartOpen) return null;
@@ -145,8 +148,39 @@ const CartModal = () => {
                 background: 'rgba(139, 0, 0, 0.1)',
                 border: '1px solid var(--border-crimson)',
                 marginBottom: '16px',
+                display: 'grid',
+                gap: '8px',
               }}
             >
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  fontSize: '13px',
+                  color: 'var(--text-muted)',
+                }}
+              >
+                <span>Items Subtotal</span>
+                <span>₹{cartTotal.toLocaleString('en-IN')}</span>
+              </div>
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  fontSize: '13px',
+                  color: 'var(--text-muted)',
+                }}
+              >
+                <span>Delivery Charges</span>
+                <span style={{ color: deliveryCharge === 0 ? '#6ee7b7' : '#fff' }}>
+                  {deliveryCharge === 0 ? 'Free' : `₹${deliveryCharge}`}
+                </span>
+              </div>
+              <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
+                {amountForFreeDelivery > 0
+                  ? `Add ₹${amountForFreeDelivery.toLocaleString('en-IN')} more for free delivery (₹500+)`
+                  : 'Free delivery applied on orders ₹500+'}
+              </div>
               <div
                 style={{
                   display: 'flex',
@@ -154,11 +188,13 @@ const CartModal = () => {
                   fontSize: '18px',
                   fontWeight: 700,
                   color: '#fff',
+                  paddingTop: '8px',
+                  borderTop: '1px solid rgba(255, 255, 255, 0.1)',
                 }}
               >
                 <span>Total (INR)</span>
                 <span style={{ color: 'var(--accent-silver)' }}>
-                  ₹{cartTotal.toLocaleString('en-IN')}
+                  ₹{grandTotal.toLocaleString('en-IN')}
                 </span>
               </div>
             </div>
