@@ -17,16 +17,32 @@ app.use(helmet());
 
 const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
   .split(',')
-  .map((o) => o.trim().replace(/\/+$/, ''))
+  .map((o) => o.trim().replace(/^["']|["']$/g, '').replace(/\/+$/, ''))
   .filter(Boolean);
+
+const isAllowedOrigin = (origin) => {
+  if (!origin) return true;
+  if (allowedOrigins.includes(origin)) return true;
+
+  // Also allow Vercel preview deployment URLs matching any *.vercel.app origin in CLIENT_URL
+  return allowedOrigins.some((allowed) => {
+    const match = allowed.match(/^https:\/\/([a-z0-9-]+)\.vercel\.app$/i);
+    if (!match) return false;
+    const previewRegex = new RegExp(`^https://${match[1]}-[a-z0-9-]+\\.vercel\\.app$`, 'i');
+    return previewRegex.test(origin);
+  });
+};
 
 app.use(
   cors({
     origin: (origin, callback) => {
       const normalizedOrigin = origin ? String(origin).replace(/\/+$/, '') : '';
-      if (!normalizedOrigin || allowedOrigins.includes(normalizedOrigin)) {
+      if (isAllowedOrigin(normalizedOrigin)) {
         return callback(null, true);
       }
+      console.warn(
+        `CORS blocked origin: "${normalizedOrigin}" | Allowed CLIENT_URL: "${allowedOrigins.join(', ')}"`
+      );
       const corsErr = new Error('Not allowed by CORS policy');
       corsErr.status = 403;
       return callback(corsErr);
